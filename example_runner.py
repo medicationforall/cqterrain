@@ -245,6 +245,12 @@ import example.tile.windmill
 import example.tile.dwarf_star
 import example.tile.tile_plate
 
+print('tree examples')
+import example.tree.branches
+import example.tree.trunk
+import example.tree.canopy
+import example.tree.pine
+
 print('window examples')
 import example.window.casement
 import example.window.cinquefoil

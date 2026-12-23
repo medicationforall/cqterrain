@@ -36,6 +36,7 @@ Helper Libary to Generate 3d models of greebles, buildings, and terrain using [C
   * [Stairs](documentation/stairs.md)
   * [Swivel](documentation/swivel.md)
   * [Tile](documentation/tile.md)
+  * [Tree](documentation/tree.md)
   * [Window](documentation/window.md)
   * [Walkway](documentation/walkway.md)
   * [Misc](documentation/misc.md) aka everything else

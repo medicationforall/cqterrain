@@ -1,5 +1,12 @@
 ## Main wip
 
+## 3.9.0
+* Added Tree Package
+  * Added Trunk
+  * Added Branches
+  * Added Canopy
+  * Added Pine
+
 ## 3.8.9
 * Added Ruin Corner Random
 * Added Ruin Segment Random

@@ -53,7 +53,7 @@ show_object(ex_book)
 
 ![](image/book/01.png)
 
-* [source](../src/cqterrain/book.py)
+* [source](../src/cqterrain/book/book.py)
 * [example](../example/book/book.py)
 * [stl](../stl/book.stl)
 
@@ -98,7 +98,7 @@ show_object(ex_book)
 
 ![](image/book/02.png)
 
-* [source](../src/cqterrain/book.py)
+* [source](../src/cqterrain/book/book_random.py)
 * [example](../example/book/book_random.py)
 * [stl](../stl/book_random_test.stl)
 
