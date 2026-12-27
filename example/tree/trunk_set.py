@@ -5,7 +5,7 @@ bp_trunk = Trunk()
 bp_trunk.height = (30,100,5)
 bp_trunk.radius = (15,35)
 bp_trunk.mid_radius = (10,12)
-bp_trunk.min_radius = 8
+bp_trunk.min_radius = 10
 bp_trunk.count = (3,6)
 bp_trunk.x_jiggle = (-2,2)
 bp_trunk.y_jiggle = (-2,2)
@@ -28,17 +28,17 @@ ex_trunks = cq.Workplane("XY")
 row = -1
 
 for i in range(10):
-    #try:
-    bp_trunk.seed = f"{seed_base}_{i}"
-    bp_trunk.make()
+    try:
+        bp_trunk.seed = f"{seed_base}_{i}"
+        bp_trunk.make()
+        
+        if i % 5 ==0:
+            row += 1
     
-    if i % 5 ==0:
-        row += 1
-
-    ex_trunk = bp_trunk.build()
-    ex_trunks = ex_trunks.union(ex_trunk.translate((60*(i%5),60*row,0)))
-    #except:
-    #    log("An exception occurred") 
+        ex_trunk = bp_trunk.build()
+        ex_trunks = ex_trunks.union(ex_trunk.translate((60*(i%5),60*row,0)))
+    except:
+        log("An exception occurred") 
     
     
 #show_object(ex_trunks.translate((0,50,0)))

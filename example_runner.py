@@ -248,8 +248,11 @@ import example.tile.tile_plate
 print('tree examples')
 import example.tree.branches
 import example.tree.trunk
+import example.tree.trunk_set
 import example.tree.canopy
+import example.tree.canopy_set
 import example.tree.pine
+import example.tree.pine_set
 
 print('window examples')
 import example.window.casement

@@ -15,25 +15,23 @@ class Canopy(Base):
     def __init__(self):
         super().__init__()
         #parameters
-        self.seed = 'test'
-        self.diameter = 40
-        self.inner_diameter_cut = -15
-        self.base_height = 10
-        self.base_taper = 20
-        self.diameter_multiplier = -3
-        self.height_multiplier = 1
-        self.taper_multiplier = 2
-        self.count = 8
-        self.render_top = True
+        self.seed:str = 'test'
+        self.diameter:float = 40
+        self.inner_diameter_cut:float = -15
+        self.base_height:float = 10
+        self.base_taper:float = 20
+        self.diameter_multiplier:float = -3
+        self.height_multiplier:float = 1
+        self.taper_multiplier:float = 2
+        self.count:tuple[int,int]|int  = 8
+        self.render_top:bool = True
        
         self.levels:int|tuple[int,int,int]  = 4
-        self.layer_rotate = 40
-        
-       
+        self.layer_rotate:float = 40
         
         #blueprints
-        self.bp_branches = self.init_branches()
-        self.bp_top_branch = self.init_top_branches()
+        self.bp_branches:Branches = self.init_branches()
+        self.bp_top_branch:Branches = self.init_top_branches()
         
         #shapes
         self.outline:cq.Workplane|None = None

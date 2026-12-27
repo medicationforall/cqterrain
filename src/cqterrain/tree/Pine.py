@@ -7,11 +7,11 @@ class Pine(Base):
     def __init__(self):
         super().__init__()
         #parameters
-        self.seed = 'test'
+        self.seed:str = 'test'
 
         #blueprints
-        self.bp_trunk = self.init_trunk()
-        self.bp_canopy = self.init_canopy()
+        self.bp_trunk:Trunk = self.init_trunk()
+        self.bp_canopy:Canopy = self.init_canopy()
         
         #shapes
         self.outline:cq.Workplane|None = None
@@ -90,7 +90,7 @@ class Pine(Base):
         return part
 
 
-    def build_assembly(self)->cq.Workplane:
+    def build_assembly(self)->cq.Assembly:
         super().build()
         assembly = cq.Assembly()
         

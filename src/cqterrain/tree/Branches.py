@@ -11,9 +11,9 @@ class Branches(Base):
         self.seed:str = "test"
         self.base_diameter:int|tuple[int,int] = 30
         self.inner_diameter:int|tuple[int,int] = 10
-        self.inner_angle = 25
+        self.inner_angle:float = 25
         
-        self.count = (5,10)
+        self.count:int|tuple[int,int] = (5,10)
         self.x_jiggle:int|tuple[int,int] = (-2,2) 
         self.y_jiggle:int|tuple[int,int] = 0
         

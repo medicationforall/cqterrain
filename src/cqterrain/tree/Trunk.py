@@ -19,8 +19,8 @@ class Trunk(Base):
         self.mid_radius:int|tuple[int,int] = (10,12)
         self.min_radius:int|tuple[int,int] = (10,12)
         self.height:float|tuple[float,float,float] = 35
-        self.assigned_height = None
-        self.assigned_diameter = None
+        self.assigned_height:float= None
+        self.assigned_diameter:float = None
         
         self.seed:str = 'rest3'
         self.count:int|tuple[int,int] = (3,5)
