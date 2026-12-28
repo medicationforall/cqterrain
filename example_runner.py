@@ -1,9 +1,11 @@
-print('bridge examples')
+print('barrier examples')
 import example.barrier.barrier
 import example.barrier.barrier_alt
 import example.barrier.barrier_greebled
 import example.barrier.barrier_magnet_template
+import example.barrier.jersey_shape
 
+print('bridge examples')
 import example.bridge.bridge
 import example.bridge.base_ramp
 import example.bridge.base_straight
@@ -253,6 +255,7 @@ import example.tree.canopy
 import example.tree.canopy_set
 import example.tree.pine
 import example.tree.pine_set
+import example.tree.pine_plate
 
 print('window examples')
 import example.window.casement

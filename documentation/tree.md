@@ -25,6 +25,7 @@ Builder class inherits from [cadqueryhelper base](https://github.com/medicationf
 * render_top: bool
 * levels: int | tuple[int, int, int] - The number to branch layers
 * layer_rotate: float
+* plate_translate_x: float|none - Defaults to using diameter if this value is not set.
 
 ### blueprints
 * bp_branches: [Branches](#branches)
@@ -35,6 +36,10 @@ Builder class inherits from [cadqueryhelper base](https://github.com/medicationf
 
 ### build
 * `build() -> cq.Workplane`
+
+### build plate
+Generates a plate with the branch layers separated for printing
+* `build_plate() -> cq.Workplane`
 
 ``` python
 import cadquery as cq
@@ -115,7 +120,10 @@ Orchestrator class that contains builder classes for the [canopy](#canopy) and [
 
 ### blueprints
 * bp_trunk: [Trunk](#trunk)
+  * assigned_height is a required property
+  * assigned diameter is a required property
 * bp_canopy: [Canopy](#canopy)
+  * build_plate is a required method
 
 ### build_outline
 * `build_outline() -> cq.Workplane`
@@ -179,6 +187,24 @@ show_object(ex_pines.translate((0,60,0)))
 * [example](../example/tree/pine_set.py)
 * [stl](../stl/tree_pine_set.stl)
 
+### Pine Plate Example
+``` python
+import cadquery as cq
+from cqterrain.tree import Pine
+
+bp_pine = Pine()
+bp_pine.seed = "skate_0"
+bp_pine.make()
+
+ex_pine = bp_pine.build_plate()
+
+show_object(ex_pine)
+```
+
+![](image/tree/08.png)
+
+* [example](../example/tree/pine_plate.py)
+* [stl](../stl/tree_pine_plate.stl)
 
 ---
 

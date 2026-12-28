@@ -28,6 +28,8 @@ class Canopy(Base):
        
         self.levels:int|tuple[int,int,int]  = 4
         self.layer_rotate:float = 40
+
+        self.plate_translate_x:float|None = None
         
         #blueprints
         self.bp_branches:Branches = self.init_branches()
@@ -78,6 +80,10 @@ class Canopy(Base):
         combined_height = 0
         
         levels = int(resolve_range_val(self.levels))
+
+        plate_translate_x = self.diameter
+        if self.plate_translate_x:
+            plate_translate_x = self.plate_translate_x
         
         for i in range(levels):
             height = self.base_height+(i*self.height_multiplier)
@@ -129,7 +135,7 @@ class Canopy(Base):
             #log(f'level {i} height {height}')
             
             canopy = canopy.union(branches.translate((0,0,combined_height)))
-            canopy_plate = canopy_plate.union(branches.translate((35*i,0,0)))
+            canopy_plate = canopy_plate.union(branches.translate((plate_translate_x * i,0,0)))
             combined_height+= height-0
             
         self.canopy = canopy
@@ -159,6 +165,15 @@ class Canopy(Base):
         
         if self.canopy:
             part = part.union(self.canopy)
+        
+        return part
+
+    def build_plate(self)->cq.Workplane:
+        super().build()
+        part = cq.Workplane("XY")
+
+        if self.canopy_plate:
+            part = part.union(self.canopy_plate)
         
         return part
     

@@ -89,6 +89,24 @@ class Pine(Base):
         
         return part
 
+    def build_plate(self)->cq.Workplane:
+        super().build()
+        
+        part = cq.Workplane("XY")
+        
+        x_translate = 0
+        
+        if self.bp_trunk:
+            x_translate += self.bp_trunk.assigned_diameter
+            trunk = self.bp_trunk.build()
+            part = part.union(trunk)
+            
+        if self.bp_canopy:
+            canopy = self.bp_canopy.build_plate()
+            
+            part = part.union(canopy.translate((x_translate,0,0)))
+        
+        return part
 
     def build_assembly(self)->cq.Assembly:
         super().build()
